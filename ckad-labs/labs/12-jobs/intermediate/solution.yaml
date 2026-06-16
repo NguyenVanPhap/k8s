@@ -1,0 +1,24 @@
+# Reference solution - Jobs (Intermediate): Parallelism and completions
+# Namespace: lab-jobs-intermediate
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-jobs-intermediate
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: batch
+  namespace: lab-jobs-intermediate
+spec:
+  completions: 6
+  parallelism: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: worker
+        image: busybox:1.36
+        command: ["sh","-c","echo work; sleep 2"]

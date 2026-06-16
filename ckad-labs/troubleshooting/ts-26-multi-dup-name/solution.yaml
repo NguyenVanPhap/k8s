@@ -1,0 +1,25 @@
+# Reference solution - TS-26: Duplicate container names
+# Namespace: ts-multi-dup
+# Note: Container names must be unique within a Pod.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-multi-dup
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-multi-dup
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","sleep 3600"]
+  - name: sidecar
+    image: busybox:1.36
+    command: ["sh","-c","sleep 3600"]

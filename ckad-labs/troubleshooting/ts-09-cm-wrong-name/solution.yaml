@@ -1,0 +1,36 @@
+# Reference solution - TS-09: Pod references the wrong ConfigMap name
+# Namespace: ts-cm-wrong-name
+# Note: configMapKeyRef.name should be app-config.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-cm-wrong-name
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: ts-cm-wrong-name
+data:
+  GREETING: hi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-cm-wrong-name
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","echo $GREETING; sleep 3600"]
+    env:
+    - name: GREETING
+      valueFrom:
+        configMapKeyRef:
+          name: app-config
+          key: GREETING

@@ -1,0 +1,27 @@
+# Reference solution - TS-29: Init container image cannot be pulled
+# Namespace: ts-init-image
+# Note: Use a real init image tag (busybox:1.36).
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-init-image
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-init-image
+  labels:
+    app: app
+spec:
+  initContainers:
+  - name: init
+    image: busybox:1.36
+    command: ["sh","-c","echo ok"]
+  containers:
+  - name: app
+    image: nginx:1.27
+    ports:
+    - containerPort: 80

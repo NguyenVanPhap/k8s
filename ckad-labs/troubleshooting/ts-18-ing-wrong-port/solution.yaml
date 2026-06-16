@@ -1,0 +1,27 @@
+# Reference solution - TS-18: Ingress backend uses the wrong Service port
+# Namespace: ts-ing-port
+# Note: Backend port must match the Service port (80).
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-ing-port
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: ts-ing-port
+spec:
+  rules:
+  - host: web.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web
+            port:
+              number: 80

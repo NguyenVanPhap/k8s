@@ -1,0 +1,23 @@
+# Reference solution - TS-31: Job rejected (invalid restartPolicy)
+# Namespace: ts-job-restart
+# Note: Jobs only allow Never or OnFailure.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-job-restart
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: once
+  namespace: ts-job-restart
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: once
+        image: busybox:1.36
+        command: ["sh","-c","echo done"]

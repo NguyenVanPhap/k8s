@@ -1,0 +1,31 @@
+# Reference solution - Pod (Intermediate): Env vars, labels and resources
+# Namespace: lab-pod-intermediate
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-pod-intermediate
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: api
+  namespace: lab-pod-intermediate
+  labels:
+    app: api
+    tier: backend
+spec:
+  containers:
+  - name: api
+    image: busybox:1.36
+    command: ["sh","-c","echo $TIER-$REGION; sleep 3600"]
+    env:
+    - name: TIER
+      value: backend
+    - name: REGION
+      value: eu
+    resources:
+      requests:
+        cpu: 50m
+        memory: 32Mi

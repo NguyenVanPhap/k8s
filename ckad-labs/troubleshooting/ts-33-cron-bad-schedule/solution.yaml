@@ -1,0 +1,26 @@
+# Reference solution - TS-33: CronJob has an invalid schedule
+# Namespace: ts-cron-schedule
+# Note: A cron schedule needs exactly 5 fields.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-cron-schedule
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: report
+  namespace: ts-cron-schedule
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: report
+            image: busybox:1.36
+            command: ["sh","-c","echo report"]

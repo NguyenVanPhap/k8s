@@ -1,0 +1,28 @@
+# Reference solution - TS-41: Pod-count quota blocks replicas
+# Namespace: ts-quota-pods
+# Note: Fit within the pod quota by scaling to 1.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-quota-pods
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ts-quota-pods
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27

@@ -1,0 +1,291 @@
+# Metadata - CKAD Simulator exam full-002
+# Auto-generated.
+examId: full-002
+createdAt: "2026-06-16T02:20:21Z"
+size: full
+seed: 2
+generator: ckad-simulator
+scoring:
+  totalPoints: 100
+  passMark: 66
+timeLimitMinutes: 116
+mix:
+  troubleshoot: 10
+  create: 5
+  troubleshootRatioTarget: 0.7
+topicsCovered:
+  - Deployment
+  - Ingress
+  - Probes
+  - PVC
+  - Service
+  - ConfigMap
+  - Jobs
+  - Secret
+  - CronJobs
+namespaces:
+  - ckad-full-002-q01
+  - ckad-full-002-q02
+  - ckad-full-002-q03
+  - ckad-full-002-q04
+  - ckad-full-002-q05
+  - ckad-full-002-q06
+  - ckad-full-002-q07
+  - ckad-full-002-q08
+  - ckad-full-002-q09
+  - ckad-full-002-q10
+  - ckad-full-002-q11
+  - ckad-full-002-q12
+  - ckad-full-002-q13
+  - ckad-full-002-q14
+  - ckad-full-002-q15
+tasks:
+  - id: q01
+    title: "Repair the stuck gateway Deployment"
+    topic: Deployment
+    mode: troubleshoot
+    namespace: ckad-full-002-q01
+    points: 8
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Deployment gateway has 3 ready replicas"
+      - id: R2
+        points: 3
+        text: "Deployment gateway uses image httpd:2.4"
+      - id: R3
+        points: 2
+        text: "Deployment gateway still declares replicas: 3"
+  - id: q02
+    title: "Fix the inventory Ingress backend"
+    topic: Ingress
+    mode: troubleshoot
+    namespace: ckad-full-002-q02
+    points: 8
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Ingress backend service name is inventory-svc"
+      - id: R2
+        points: 3
+        text: "Ingress backend service port is 80"
+      - id: R3
+        points: 2
+        text: "Service inventory-svc exists with at least one endpoint"
+  - id: q03
+    title: "Create the checkout Deployment"
+    topic: Deployment
+    mode: create
+    namespace: ckad-full-002-q03
+    points: 10
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 2
+        text: "Deployment checkout exists with image nginx:1.27"
+      - id: R2
+        points: 2
+        text: "Deployment checkout declares replicas: 3"
+      - id: R3
+        points: 3
+        text: "Container requests cpu=50m and memory=64Mi"
+      - id: R4
+        points: 3
+        text: "Deployment checkout is fully available"
+  - id: q04
+    title: "Add readiness and liveness probes to catalog"
+    topic: Probes
+    mode: create
+    namespace: ckad-full-002-q04
+    points: 8
+    estMinutes: 9
+    requirements:
+      - id: R1
+        points: 3
+        text: "Readiness probe is HTTP GET / on port 80"
+      - id: R2
+        points: 3
+        text: "Liveness probe is a TCP socket on port 80"
+      - id: R3
+        points: 2
+        text: "Deployment catalog is available"
+  - id: q05
+    title: "Fix the PVC reference for shipping"
+    topic: PVC
+    mode: troubleshoot
+    namespace: ckad-full-002-q05
+    points: 8
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Pod shipping references PVC shipping-data"
+      - id: R2
+        points: 3
+        text: "PVC shipping-data is Bound"
+      - id: R3
+        points: 2
+        text: "Pod shipping is Running and ready"
+  - id: q06
+    title: "Expose checkout with a ClusterIP Service"
+    topic: Service
+    mode: create
+    namespace: ckad-full-002-q06
+    points: 7
+    estMinutes: 6
+    requirements:
+      - id: R1
+        points: 2
+        text: "Service checkout-svc is type ClusterIP"
+      - id: R2
+        points: 3
+        text: "Service checkout-svc listens on port 8080 -> targetPort 80"
+      - id: R3
+        points: 2
+        text: "Service checkout-svc has at least one endpoint"
+  - id: q07
+    title: "Fix the missing ConfigMap key for payments"
+    topic: ConfigMap
+    mode: troubleshoot
+    namespace: ckad-full-002-q07
+    points: 6
+    estMinutes: 7
+    requirements:
+      - id: R1
+        points: 2
+        text: "ConfigMap payments-config has APP_MODE=production"
+      - id: R2
+        points: 2
+        text: "ConfigMap payments-config still has LOG_LEVEL=info"
+      - id: R3
+        points: 2
+        text: "Pod payments is Running and ready"
+  - id: q08
+    title: "Make the reporting-migrate Job complete"
+    topic: Jobs
+    mode: troubleshoot
+    namespace: ckad-full-002-q08
+    points: 5
+    estMinutes: 7
+    requirements:
+      - id: R1
+        points: 3
+        text: "Job reporting-migrate reports Complete"
+      - id: R2
+        points: 2
+        text: "Job reporting-migrate has 1 succeeded pod"
+  - id: q09
+    title: "Create a PVC and mount it in inventory"
+    topic: PVC
+    mode: create
+    namespace: ckad-full-002-q09
+    points: 6
+    estMinutes: 9
+    requirements:
+      - id: R1
+        points: 2
+        text: "PVC inventory-pvc requests 256Mi ReadWriteOnce"
+      - id: R2
+        points: 2
+        text: "PVC inventory-pvc is Bound"
+      - id: R3
+        points: 2
+        text: "Pod inventory mounts inventory-pvc at /srv and is Running"
+  - id: q10
+    title: "Restore endpoints for Service ledger-svc"
+    topic: Service
+    mode: troubleshoot
+    namespace: ckad-full-002-q10
+    points: 7
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 2
+        text: "Service ledger-svc selector is app=ledger"
+      - id: R2
+        points: 2
+        text: "Service ledger-svc targetPort is 80"
+      - id: R3
+        points: 3
+        text: "Service ledger-svc has at least one endpoint"
+  - id: q11
+    title: "Tame the liveness probe for billing"
+    topic: Probes
+    mode: troubleshoot
+    namespace: ckad-full-002-q11
+    points: 6
+    estMinutes: 9
+    requirements:
+      - id: R1
+        points: 2
+        text: "Liveness probe path is / (a path the server serves)"
+      - id: R2
+        points: 2
+        text: "Deployment billing is available"
+      - id: R3
+        points: 2
+        text: "billing Pods have 0 restarts"
+  - id: q12
+    title: "Mount a Secret as a volume in orders"
+    topic: Secret
+    mode: create
+    namespace: ckad-full-002-q12
+    points: 8
+    estMinutes: 9
+    requirements:
+      - id: R1
+        points: 2
+        text: "Secret orders-tls-meta contains key api-token"
+      - id: R2
+        points: 2
+        text: "Pod orders mounts the secret volume at /etc/secret"
+      - id: R3
+        points: 2
+        text: "Pod orders volume sources Secret orders-tls-meta"
+      - id: R4
+        points: 2
+        text: "Pod orders is Running and ready"
+  - id: q13
+    title: "Fix the ledger Deployment selector mismatch"
+    topic: Deployment
+    mode: troubleshoot
+    namespace: ckad-full-002-q13
+    points: 5
+    estMinutes: 7
+    requirements:
+      - id: R1
+        points: 2
+        text: "Pod template label app=ledger matches the selector"
+      - id: R2
+        points: 3
+        text: "Deployment ledger has 2 ready replicas"
+  - id: q14
+    title: "Repair the shipping-report CronJob schedule"
+    topic: CronJobs
+    mode: troubleshoot
+    namespace: ckad-full-002-q14
+    points: 4
+    estMinutes: 6
+    requirements:
+      - id: R1
+        points: 2
+        text: "CronJob shipping-report schedule is '*/5 * * * *'"
+      - id: R2
+        points: 2
+        text: "CronJob shipping-report is not suspended"
+  - id: q15
+    title: "Fix the Secret key reference for gateway"
+    topic: Secret
+    mode: troubleshoot
+    namespace: ckad-full-002-q15
+    points: 4
+    estMinutes: 7
+    requirements:
+      - id: R1
+        points: 2
+        text: "Pod gateway secretKeyRef key is DB_PASSWORD"
+      - id: R2
+        points: 2
+        text: "Pod gateway is Running and ready"

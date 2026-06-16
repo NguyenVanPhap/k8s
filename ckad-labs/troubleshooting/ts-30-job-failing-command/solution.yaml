@@ -1,0 +1,24 @@
+# Reference solution - TS-30: Job never completes (command fails)
+# Namespace: ts-job-fail
+# Note: Replace exit 1 with a successful command; recreate the Job.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-job-fail
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  namespace: ts-job-fail
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: migrate
+        image: busybox:1.36
+        command: ["sh","-c","echo migrated; exit 0"]

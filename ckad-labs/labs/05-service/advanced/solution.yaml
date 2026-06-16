@@ -1,0 +1,24 @@
+# Reference solution - Service (Advanced): Multi-port with named targetPort
+# Namespace: lab-svc-advanced
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-svc-advanced
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: lab-svc-advanced
+spec:
+  selector:
+    app: web
+  ports:
+  - name: http
+    port: 80
+    targetPort: http
+  - name: metrics
+    port: 9090
+    targetPort: metrics

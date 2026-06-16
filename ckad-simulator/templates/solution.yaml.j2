@@ -1,0 +1,17 @@
+# Reference solution - CKAD Simulator exam {{ exam.exam_id }}
+# Auto-generated. Apply everything with:
+#   kubectl apply -f solution.yaml
+# For troubleshooting tasks this re-applies the corrected manifests over the
+# broken ones. Run `bash setup.sh` first so namespaces exist (this file also
+# declares them for convenience).
+{% for ns in exam.namespaces() %}---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ ns }}
+{% endfor %}
+{%- for task in exam.tasks %}{% if task.solution_yaml %}---
+# {{ task.id }} - {{ task.title }} ({{ task.topic.value }})
+{% if task.solution_notes %}# Fix: {{ task.solution_notes }}
+{% endif %}{{ task.solution_yaml }}{% endif %}
+{%- endfor %}

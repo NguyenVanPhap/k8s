@@ -1,0 +1,31 @@
+# Reference solution - TS-06: Deployment Pods Pending (impossible resource request)
+# Namespace: ts-deploy-resources
+# Note: 9000Gi cannot be satisfied; set memory request to 64Mi.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-deploy-resources
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heavy
+  namespace: ts-deploy-resources
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: heavy
+  template:
+    metadata:
+      labels:
+        app: heavy
+    spec:
+      containers:
+      - name: heavy
+        image: nginx:1.27
+        resources:
+          requests:
+            memory: 64Mi

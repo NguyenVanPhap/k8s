@@ -1,0 +1,38 @@
+# Reference solution - Secret (Advanced): Mount a Secret as a read-only volume
+# Namespace: lab-secret-advanced
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-secret-advanced
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tls-meta
+  namespace: lab-secret-advanced
+type: Opaque
+stringData:
+  token: xyz789
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: lab-secret-advanced
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","cat /etc/secret/token; sleep 3600"]
+    volumeMounts:
+    - name: secret-vol
+      mountPath: /etc/secret
+      readOnly: true
+  volumes:
+  - name: secret-vol
+    secret:
+      secretName: tls-meta

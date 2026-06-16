@@ -1,0 +1,42 @@
+# Reference solution - TS-14: Service has no endpoints (selector mismatch)
+# Namespace: ts-svc-selector
+# Note: Service selector must match Pod labels (app=web).
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-svc-selector
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ts-svc-selector
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: ts-svc-selector
+spec:
+  selector:
+    app: web
+  ports:
+  - port: 80
+    targetPort: 80

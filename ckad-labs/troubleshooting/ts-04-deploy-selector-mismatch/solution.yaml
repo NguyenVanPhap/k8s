@@ -1,0 +1,28 @@
+# Reference solution - TS-04: Deployment selector/template label mismatch
+# Namespace: ts-deploy-selector
+# Note: Set the template label app=web to match the selector.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-deploy-selector
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ts-deploy-selector
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27

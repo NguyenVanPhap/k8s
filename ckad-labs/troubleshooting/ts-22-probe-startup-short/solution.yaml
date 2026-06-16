@@ -1,0 +1,31 @@
+# Reference solution - TS-22: Startup probe budget too short
+# Namespace: ts-probe-startup
+# Note: Startup budget must exceed the ~12s start time.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-probe-startup
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: slow
+  namespace: ts-probe-startup
+  labels:
+    app: slow
+spec:
+  containers:
+  - name: slow
+    image: busybox:1.36
+    command: ["sh","-c","sleep 12 && touch /tmp/up && sleep 3600"]
+    startupProbe:
+      exec:
+        command: ["test","-f","/tmp/up"]
+      failureThreshold: 20
+      periodSeconds: 2
+    livenessProbe:
+      exec:
+        command: ["test","-f","/tmp/up"]
+      periodSeconds: 10

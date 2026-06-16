@@ -1,0 +1,47 @@
+# Reference solution - PVC (Advanced): Persisted data survives Pod restart
+# Namespace: lab-pvc-advanced
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-pvc-advanced
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: state
+  namespace: lab-pvc-advanced
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 256Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: keeper
+  namespace: lab-pvc-advanced
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keeper
+  template:
+    metadata:
+      labels:
+        app: keeper
+    spec:
+      containers:
+      - name: keeper
+        image: busybox:1.36
+        command: ["sh","-c","echo persisted >> /data/log.txt; sleep 3600"]
+        volumeMounts:
+        - name: state
+          mountPath: /data
+      volumes:
+      - name: state
+        persistentVolumeClaim:
+          claimName: state

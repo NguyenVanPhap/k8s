@@ -1,0 +1,23 @@
+# Reference solution - TS-01: Pod stuck in ImagePullBackOff
+# Namespace: ts-pod-imagepull
+# Note: Replace the bogus image tag with a real one (nginx:1.27).
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-pod-imagepull
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: ts-pod-imagepull
+  labels:
+    app: web
+spec:
+  containers:
+  - name: web
+    image: nginx:1.27
+    ports:
+    - containerPort: 80

@@ -1,0 +1,28 @@
+# Reference solution - TS-05: Deployment rollout stuck on a bad image
+# Namespace: ts-deploy-image
+# Note: Set a valid image: kubectl set image deploy/api api=nginx:1.27.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-deploy-image
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: ts-deploy-image
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api
+  template:
+    metadata:
+      labels:
+        app: api
+    spec:
+      containers:
+      - name: api
+        image: nginx:1.27

@@ -1,0 +1,36 @@
+# Reference solution - Ingress (Intermediate): Path-based fanout
+# Namespace: lab-ing-intermediate
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-ing-intermediate create ingress fanout --rule='shop.local/app1*=app1:80' --rule='shop.local/app2*=app2:80'
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-ing-intermediate
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fanout
+  namespace: lab-ing-intermediate
+spec:
+  rules:
+  - host: shop.local
+    http:
+      paths:
+      - path: /app1
+        pathType: Prefix
+        backend:
+          service:
+            name: app1
+            port:
+              number: 80
+      - path: /app2
+        pathType: Prefix
+        backend:
+          service:
+            name: app2
+            port:
+              number: 80

@@ -1,0 +1,37 @@
+# Reference solution - TS-11: Pod references a non-existent Secret key
+# Namespace: ts-secret-key
+# Note: The Secret key is DB_PASSWORD; fix secretKeyRef.key.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-secret-key
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: db-cred
+  namespace: ts-secret-key
+type: Opaque
+stringData:
+  DB_PASSWORD: p@ss
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-secret-key
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","test -n \"$DB_PASSWORD\" && sleep 3600"]
+    env:
+    - name: DB_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: db-cred
+          key: DB_PASSWORD

@@ -1,0 +1,25 @@
+# Reference solution - Jobs (Beginner): A single-completion Job
+# Namespace: lab-jobs-beginner
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-jobs-beginner create job hello --image=busybox:1.36 -- sh -c 'echo done'
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-jobs-beginner
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hello
+  namespace: lab-jobs-beginner
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: hello
+        image: busybox:1.36
+        command: ["sh","-c","echo done"]

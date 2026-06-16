@@ -1,0 +1,25 @@
+# Reference solution - Pod (Beginner): Run a single Pod
+# Namespace: lab-pod-beginner
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-pod-beginner run web --image=nginx:1.27 --port=80 --labels=app=web
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-pod-beginner
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: lab-pod-beginner
+  labels:
+    app: web
+spec:
+  containers:
+  - name: web
+    image: nginx:1.27
+    ports:
+    - containerPort: 80

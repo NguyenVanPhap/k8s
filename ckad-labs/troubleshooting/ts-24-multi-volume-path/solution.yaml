@@ -1,0 +1,34 @@
+# Reference solution - TS-24: Sidecar reads the wrong shared path
+# Namespace: ts-multi-path
+# Note: Both containers must mount the shared volume at /data.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-multi-path
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pair
+  namespace: ts-multi-path
+  labels:
+    app: pair
+spec:
+  containers:
+  - name: writer
+    image: busybox:1.36
+    command: ["sh","-c","echo hi > /data/msg; sleep 3600"]
+    volumeMounts:
+    - name: shared
+      mountPath: /data
+  - name: reader
+    image: busybox:1.36
+    command: ["sh","-c","until cat /data/msg; do sleep 2; done; sleep 3600"]
+    volumeMounts:
+    - name: shared
+      mountPath: /data
+  volumes:
+  - name: shared
+    emptyDir: {}

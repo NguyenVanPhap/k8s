@@ -1,0 +1,27 @@
+# Reference solution - TS-17: Ingress points at a non-existent backend Service
+# Namespace: ts-ing-backend
+# Note: Point the backend at the real Service name `web`.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-ing-backend
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: ts-ing-backend
+spec:
+  rules:
+  - host: web.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web
+            port:
+              number: 80

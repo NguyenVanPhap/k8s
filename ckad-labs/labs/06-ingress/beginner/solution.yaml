@@ -1,0 +1,29 @@
+# Reference solution - Ingress (Beginner): Single host rule
+# Namespace: lab-ing-beginner
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-ing-beginner create ingress web --rule='web.local/*=web:80'
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-ing-beginner
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: lab-ing-beginner
+spec:
+  rules:
+  - host: web.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web
+            port:
+              number: 80

@@ -1,0 +1,31 @@
+# Reference solution - TS-40: Container exceeds LimitRange maximum
+# Namespace: ts-limitrange
+# Note: Limit must be <= the LimitRange max (200m).
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-limitrange
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ts-limitrange
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27
+        resources:
+          limits:
+            cpu: 100m
