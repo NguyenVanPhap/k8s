@@ -1,0 +1,4 @@
+# Kubernetes Dashboard service-account tokens (never commit)
+dashboard-token
+dashboard-token.txt
+token.txt
