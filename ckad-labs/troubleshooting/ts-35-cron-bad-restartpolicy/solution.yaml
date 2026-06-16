@@ -1,0 +1,26 @@
+# Reference solution - TS-35: CronJob jobTemplate has invalid restartPolicy
+# Namespace: ts-cron-restart
+# Note: Job pods must use OnFailure or Never.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-cron-restart
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cleanup
+  namespace: ts-cron-restart
+spec:
+  schedule: "0 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: cleanup
+            image: busybox:1.36
+            command: ["sh","-c","echo cleanup"]

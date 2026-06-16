@@ -1,0 +1,38 @@
+# Reference solution - TS-13: Secret volume mounted at the wrong path
+# Namespace: ts-secret-path
+# Note: Mount the secret volume where the app reads it.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-secret-path
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tok
+  namespace: ts-secret-path
+type: Opaque
+stringData:
+  token: abc
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-secret-path
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","cat /etc/secret/token && sleep 3600"]
+    volumeMounts:
+    - name: sec
+      mountPath: /etc/secret
+  volumes:
+  - name: sec
+    secret:
+      secretName: tok

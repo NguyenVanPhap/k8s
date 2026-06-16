@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# grader.sh - CKAD Simulator exam {{ exam.exam_id }}
+# Auto-generated. Verifies your solution with kubectl and scores out of 100.
+set -u
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=grader_lib.sh
+source "$SCRIPT_DIR/grader_lib.sh"
+
+require_kubectl
+
+printf "${C_BOLD}CKAD Simulator - grading exam {{ exam.exam_id }}${C_RST}\n"
+printf "Tasks: {{ exam.tasks | length }}   Total points: {{ exam.total_points }}   Pass mark: 66\n"
+{% for task in exam.tasks %}
+# ---------------------------------------------------------------------------
+# {{ task.id }} - {{ task.title }} ({{ task.topic.value }} / {{ task.mode.value }})
+# ---------------------------------------------------------------------------
+NS="{{ task.namespace }}"
+section "{{ task.id }}: {{ task.title }}  [ns: {{ task.namespace }}]"
+{% for r in task.requirements %}
+check_{{ task.id }}_{{ r.id }}() {
+{{ r.check | indent(2, true) }}
+}
+grade {{ r.points }} "{{ task.id }} {{ r.id }}: {{ r.text }}" check_{{ task.id }}_{{ r.id }}
+{%- endfor %}
+{% endfor %}
+summary

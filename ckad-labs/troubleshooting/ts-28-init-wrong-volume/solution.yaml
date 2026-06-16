@@ -1,0 +1,35 @@
+# Reference solution - TS-28: Init writes to a path the app can't see
+# Namespace: ts-init-volume
+# Note: Init and main must share the same mountPath (/work).
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-init-volume
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: ts-init-volume
+  labels:
+    app: web
+spec:
+  initContainers:
+  - name: seed
+    image: busybox:1.36
+    command: ["sh","-c","echo hi > /work/index.html"]
+    volumeMounts:
+    - name: content
+      mountPath: /work
+  containers:
+  - name: web
+    image: busybox:1.36
+    command: ["sh","-c","cat /work/index.html && sleep 3600"]
+    volumeMounts:
+    - name: content
+      mountPath: /work
+  volumes:
+  - name: content
+    emptyDir: {}

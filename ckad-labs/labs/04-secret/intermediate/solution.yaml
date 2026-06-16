@@ -1,0 +1,37 @@
+# Reference solution - Secret (Intermediate): Load all keys with envFrom
+# Namespace: lab-secret-intermediate
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-secret-intermediate create secret generic api-cred --from-literal=API_USER=svc --from-literal=API_KEY=abcd1234
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-secret-intermediate
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: api-cred
+  namespace: lab-secret-intermediate
+type: Opaque
+stringData:
+  API_USER: svc
+  API_KEY: abcd1234
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: lab-secret-intermediate
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","echo $API_USER; sleep 3600"]
+    envFrom:
+    - secretRef:
+        name: api-cred

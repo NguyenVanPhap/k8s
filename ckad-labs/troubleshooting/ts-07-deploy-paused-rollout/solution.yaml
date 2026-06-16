@@ -1,0 +1,29 @@
+# Reference solution - TS-07: Deployment rollout is paused
+# Namespace: ts-deploy-paused
+# Note: Resume with: kubectl rollout resume deploy/web.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-deploy-paused
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ts-deploy-paused
+spec:
+  replicas: 2
+  paused: false
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27

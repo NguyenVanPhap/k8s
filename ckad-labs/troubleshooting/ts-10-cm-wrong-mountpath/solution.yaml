@@ -1,0 +1,38 @@
+# Reference solution - TS-10: ConfigMap volume mounted at the wrong path
+# Namespace: ts-cm-mountpath
+# Note: Mount the file at the path the container reads.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-cm-mountpath
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-content
+  namespace: ts-cm-mountpath
+data:
+  index.html: "hello"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: ts-cm-mountpath
+  labels:
+    app: web
+spec:
+  containers:
+  - name: web
+    image: busybox:1.36
+    command: ["sh","-c","cat /usr/share/nginx/html/index.html && sleep 3600"]
+    volumeMounts:
+    - name: content
+      mountPath: /usr/share/nginx/html/index.html
+      subPath: index.html
+  volumes:
+  - name: content
+    configMap:
+      name: web-content

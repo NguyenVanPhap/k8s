@@ -1,0 +1,36 @@
+# Reference solution - ConfigMap (Intermediate): Load all keys with envFrom
+# Namespace: lab-cm-intermediate
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-cm-intermediate create configmap settings --from-literal=GREETING=hello --from-literal=TIER=backend
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-cm-intermediate
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: settings
+  namespace: lab-cm-intermediate
+data:
+  GREETING: hello
+  TIER: backend
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: lab-cm-intermediate
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","echo $GREETING $TIER; sleep 3600"]
+    envFrom:
+    - configMapRef:
+        name: settings

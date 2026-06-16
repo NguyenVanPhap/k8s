@@ -1,0 +1,37 @@
+# Reference solution - TS-12: Pod references a Secret that does not exist
+# Namespace: ts-secret-missing
+# Note: Create the missing Secret, then recreate the Pod.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-secret-missing
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: api-cred
+  namespace: ts-secret-missing
+type: Opaque
+stringData:
+  API_KEY: topsecret
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-secret-missing
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","test -n \"$API_KEY\" && sleep 3600"]
+    env:
+    - name: API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: api-cred
+          key: API_KEY

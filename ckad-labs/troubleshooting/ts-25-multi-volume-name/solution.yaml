@@ -1,0 +1,28 @@
+# Reference solution - TS-25: volumeMount references an undefined volume
+# Namespace: ts-multi-name
+# Note: A volumeMount.name must match a volumes[].name.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-multi-name
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-multi-name
+  labels:
+    app: app
+spec:
+  containers:
+  - name: app
+    image: busybox:1.36
+    command: ["sh","-c","sleep 3600"]
+    volumeMounts:
+    - name: data
+      mountPath: /data
+  volumes:
+  - name: data
+    emptyDir: {}

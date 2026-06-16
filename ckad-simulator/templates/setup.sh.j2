@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# setup.sh - CKAD Simulator exam {{ exam.exam_id }}
+# Auto-generated. Deploys broken / scaffold resources for the exam.
+#
+# Usage:
+#   bash setup.sh           deploy the exam environment
+#   bash setup.sh --clean   delete every namespace this exam uses
+set -euo pipefail
+
+if ! command -v kubectl >/dev/null 2>&1; then
+  echo "ERROR: kubectl not found in PATH" >&2
+  exit 2
+fi
+if ! kubectl cluster-info >/dev/null 2>&1; then
+  echo "ERROR: cannot reach a Kubernetes cluster (check your kubeconfig/context)" >&2
+  exit 2
+fi
+
+NAMESPACES=(
+{%- for ns in exam.namespaces() %}
+  "{{ ns }}"
+{%- endfor %}
+)
+
+if [ "${1:-}" = "--clean" ]; then
+  echo "Cleaning up exam {{ exam.exam_id }} ..."
+  for ns in "${NAMESPACES[@]}"; do
+    kubectl delete namespace "$ns" --ignore-not-found --wait=false
+  done
+  echo "Cleanup requested for ${#NAMESPACES[@]} namespace(s)."
+  exit 0
+fi
+
+echo "Preparing exam {{ exam.exam_id }} ({{ exam.tasks | length }} tasks) ..."
+
+for ns in "${NAMESPACES[@]}"; do
+  kubectl get namespace "$ns" >/dev/null 2>&1 || kubectl create namespace "$ns"
+done
+{% for task in exam.tasks %}{% if task.setup_yaml %}
+echo ">> {{ task.id }} ({{ task.topic.value }}): applying setup to {{ task.namespace }}"
+kubectl apply -f - <<'CKAD_SETUP_{{ task.id }}'
+{{ task.setup_yaml }}
+CKAD_SETUP_{{ task.id }}
+{% for cmd in task.setup_commands %}{{ cmd }}
+{% endfor %}{% endif %}{% endfor %}
+echo
+echo "Setup complete for exam {{ exam.exam_id }}."
+echo "Read task.md, solve the tasks, then run: bash grader.sh"

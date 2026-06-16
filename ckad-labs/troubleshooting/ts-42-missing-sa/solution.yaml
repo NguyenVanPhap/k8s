@@ -1,0 +1,15 @@
+# Reference solution - TS-42: Deployment references a missing ServiceAccount
+# Namespace: ts-missing-sa
+# Note: Create the referenced ServiceAccount.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-missing-sa
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: deploy-bot
+  namespace: ts-missing-sa

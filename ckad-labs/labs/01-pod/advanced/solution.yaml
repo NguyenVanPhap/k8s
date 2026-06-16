@@ -1,0 +1,27 @@
+# Reference solution - Pod (Advanced): command/args and securityContext
+# Namespace: lab-pod-advanced
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-pod-advanced
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secure
+  namespace: lab-pod-advanced
+  labels:
+    app: secure
+spec:
+  restartPolicy: OnFailure
+  securityContext:
+    runAsUser: 1000
+  containers:
+  - name: secure
+    image: busybox:1.36
+    command: ["sh","-c"]
+    args: ["id; sleep 3600"]
+    securityContext:
+      allowPrivilegeEscalation: false

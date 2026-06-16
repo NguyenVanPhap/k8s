@@ -1,0 +1,25 @@
+# Reference solution - Readiness Probe (Intermediate): exec readiness gate
+# Namespace: lab-readiness-intermediate
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-readiness-intermediate
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gate
+  namespace: lab-readiness-intermediate
+  labels:
+    app: gate
+spec:
+  containers:
+  - name: gate
+    image: nginx:1.27
+    command: ["sh","-c","sleep 5 && touch /tmp/ready && nginx -g 'daemon off;'"]
+    readinessProbe:
+      exec:
+        command: ["cat","/tmp/ready"]
+      periodSeconds: 5

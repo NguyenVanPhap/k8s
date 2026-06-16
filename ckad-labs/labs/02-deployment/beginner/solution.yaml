@@ -1,0 +1,33 @@
+# Reference solution - Deployment (Beginner): Create and scale
+# Namespace: lab-deploy-beginner
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-deploy-beginner create deployment web --image=nginx:1.27 --replicas=2
+#   kubectl -n lab-deploy-beginner scale deployment web --replicas=4
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-deploy-beginner
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: lab-deploy-beginner
+  labels:
+    app: web
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27

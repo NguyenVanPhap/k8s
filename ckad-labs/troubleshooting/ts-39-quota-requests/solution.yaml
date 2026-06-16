@@ -1,0 +1,32 @@
+# Reference solution - TS-39: Pods rejected - ResourceQuota requires requests
+# Namespace: ts-quota-requests
+# Note: When a quota sets requests.*, every pod must declare requests.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-quota-requests
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ts-quota-requests
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi

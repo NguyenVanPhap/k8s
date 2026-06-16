@@ -1,0 +1,71 @@
+# CKAD Simulator Exam {{ exam.exam_id }}
+
+> Auto-generated practice exam. Style mirrors the real CKAD: hands-on tasks
+> only, no theory. Work entirely with `kubectl` against your cluster.
+
+| Field | Value |
+|-------|-------|
+| Exam ID | `{{ exam.exam_id }}` |
+| Tasks | {{ exam.tasks | length }} |
+| Total points | {{ exam.total_points }} |
+| Pass mark | 66 / 100 |
+| Time limit | {{ exam.total_minutes }} min (est.) |
+| Troubleshooting | {{ exam.troubleshoot_count }} |
+| Creation | {{ exam.create_count }} |
+
+## Rules
+
+- Each task is isolated in its own namespace (shown per task). Do **not**
+  rename namespaces.
+- Deliver working resources in the cluster; the grader inspects live objects.
+- You may use imperative `kubectl` commands or declarative YAML.
+
+## Workflow
+
+```bash
+bash setup.sh            # deploy broken / scaffold resources
+#   ... solve the tasks below ...
+bash grader.sh           # score your work out of 100
+bash setup.sh --clean    # remove all exam namespaces when done
+```
+
+## Task overview
+
+| # | Topic | Type | Points | Est. | Namespace |
+|---|-------|------|--------|------|-----------|
+{% for task in exam.tasks -%}
+| {{ task.id }} | {{ task.topic.value }} | {{ task.mode.value }} | {{ task.points }} | {{ task.est_minutes }}m | `{{ task.namespace }}` |
+{% endfor %}
+
+---
+{% for task in exam.tasks %}
+## {{ task.id }} - {{ task.title }} ({{ task.points }} points)
+
+- Topic: {{ task.topic.value }}
+- Type: {{ task.mode.value }}
+- Namespace: `{{ task.namespace }}`
+- Estimated time: {{ task.est_minutes }} minutes
+
+{{ task.description_md }}
+
+**Graded requirements**
+
+{% for r in task.requirements -%}
+- ({{ r.points }} pts) {{ r.id }}: {{ r.text }}
+{% endfor %}
+{% if task.hints %}
+<details><summary>Hints</summary>
+
+{% for h in task.hints -%}
+- `{{ h }}`
+{% endfor %}
+</details>
+{% endif %}
+---
+{% endfor %}
+
+## Scoring
+
+Run `bash grader.sh` to see `[PASS]`/`[FAIL]` per requirement and your final
+`SCORE: N/100`. A score of 66 or higher passes. The reference answers are in
+`solution.yaml` - only peek after attempting the exam.

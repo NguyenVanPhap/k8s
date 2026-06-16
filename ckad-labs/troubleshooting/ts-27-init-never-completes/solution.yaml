@@ -1,0 +1,27 @@
+# Reference solution - TS-27: Pod stuck in Init (init never completes)
+# Namespace: ts-init-stuck
+# Note: Init must exit 0 before app containers start.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-init-stuck
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app
+  namespace: ts-init-stuck
+  labels:
+    app: app
+spec:
+  initContainers:
+  - name: init
+    image: busybox:1.36
+    command: ["sh","-c","echo init ok"]
+  containers:
+  - name: app
+    image: nginx:1.27
+    ports:
+    - containerPort: 80

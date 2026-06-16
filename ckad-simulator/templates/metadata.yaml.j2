@@ -1,0 +1,39 @@
+# Metadata - CKAD Simulator exam {{ exam.exam_id }}
+# Auto-generated.
+examId: {{ exam.exam_id }}
+createdAt: "{{ exam.created_at }}"
+size: {{ exam.config.size }}
+seed: {{ exam.config.seed }}
+generator: ckad-simulator
+scoring:
+  totalPoints: {{ exam.total_points }}
+  passMark: 66
+timeLimitMinutes: {{ exam.total_minutes }}
+mix:
+  troubleshoot: {{ exam.troubleshoot_count }}
+  create: {{ exam.create_count }}
+  troubleshootRatioTarget: {{ exam.config.troubleshoot_ratio }}
+topicsCovered:
+{%- for topic in exam.tasks | map(attribute='topic') | map(attribute='value') | unique %}
+  - {{ topic }}
+{%- endfor %}
+namespaces:
+{%- for ns in exam.namespaces() %}
+  - {{ ns }}
+{%- endfor %}
+tasks:
+{%- for task in exam.tasks %}
+  - id: {{ task.id }}
+    title: "{{ task.title }}"
+    topic: {{ task.topic.value }}
+    mode: {{ task.mode.value }}
+    namespace: {{ task.namespace }}
+    points: {{ task.points }}
+    estMinutes: {{ task.est_minutes }}
+    requirements:
+    {%- for r in task.requirements %}
+      - id: {{ r.id }}
+        points: {{ r.points }}
+        text: "{{ r.text }}"
+    {%- endfor %}
+{%- endfor %}

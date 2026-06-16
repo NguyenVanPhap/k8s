@@ -1,0 +1,21 @@
+# Reference solution - TS-37: PVC stays Pending (bad storageClassName)
+# Namespace: ts-pvc-sc
+# Note: Drop the bogus storageClassName so the default provisions it.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-pvc-sc
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: ts-pvc-sc
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 128Mi

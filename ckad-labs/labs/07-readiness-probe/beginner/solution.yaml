@@ -1,0 +1,28 @@
+# Reference solution - Readiness Probe (Beginner): HTTP GET readiness
+# Namespace: lab-readiness-beginner
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-readiness-beginner
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: lab-readiness-beginner
+  labels:
+    app: web
+spec:
+  containers:
+  - name: web
+    image: nginx:1.27
+    ports:
+    - containerPort: 80
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 80
+      initialDelaySeconds: 3
+      periodSeconds: 5

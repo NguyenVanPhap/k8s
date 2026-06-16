@@ -1,0 +1,22 @@
+# Reference solution - TS-02: Pod in CrashLoopBackOff
+# Namespace: ts-pod-crashloop
+# Note: The command exits immediately; make it a long-running process.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-pod-crashloop
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: worker
+  namespace: ts-pod-crashloop
+  labels:
+    app: worker
+spec:
+  containers:
+  - name: worker
+    image: busybox:1.36
+    command: ["sh","-c","echo started; sleep 3600"]

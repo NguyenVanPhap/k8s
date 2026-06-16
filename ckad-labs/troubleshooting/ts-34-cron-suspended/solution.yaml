@@ -1,0 +1,27 @@
+# Reference solution - TS-34: CronJob is suspended
+# Namespace: ts-cron-suspend
+# Note: suspend: true blocks scheduling.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-cron-suspend
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly
+  namespace: ts-cron-suspend
+spec:
+  schedule: "*/5 * * * *"
+  suspend: false
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: nightly
+            image: busybox:1.36
+            command: ["sh","-c","echo nightly"]

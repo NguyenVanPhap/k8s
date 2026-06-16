@@ -1,0 +1,25 @@
+# Reference solution - Service (Intermediate): NodePort service
+# Namespace: lab-svc-intermediate
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-svc-intermediate create service nodeport web-np --tcp=80:80 --node-port=30080 # then set selector app=web
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-svc-intermediate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-np
+  namespace: lab-svc-intermediate
+spec:
+  type: NodePort
+  selector:
+    app: web
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080

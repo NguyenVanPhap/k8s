@@ -1,0 +1,20 @@
+# Reference solution - PVC (Beginner): Create and bind a claim
+# Namespace: lab-pvc-beginner
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-pvc-beginner
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: lab-pvc-beginner
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 128Mi

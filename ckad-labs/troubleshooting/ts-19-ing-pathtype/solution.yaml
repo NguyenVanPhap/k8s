@@ -1,0 +1,27 @@
+# Reference solution - TS-19: Ingress has an invalid path/pathType
+# Namespace: ts-ing-path
+# Note: HTTP paths must begin with '/'.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-ing-path
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: web
+  namespace: ts-ing-path
+spec:
+  rules:
+  - host: web.local
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web
+            port:
+              number: 80

@@ -1,0 +1,23 @@
+# Reference solution - TS-16: NodePort out of valid range
+# Namespace: ts-svc-nodeport
+# Note: nodePort must be within 30000-32767; use 30080.
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-svc-nodeport
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-np
+  namespace: ts-svc-nodeport
+spec:
+  type: NodePort
+  selector:
+    app: web
+  ports:
+  - port: 80
+    targetPort: 80
+    nodePort: 30080

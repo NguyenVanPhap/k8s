@@ -1,0 +1,26 @@
+# Reference solution - Liveness Probe (Intermediate): exec with thresholds
+# Namespace: lab-liveness-intermediate
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-liveness-intermediate
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: health
+  namespace: lab-liveness-intermediate
+  labels:
+    app: health
+spec:
+  containers:
+  - name: health
+    image: busybox:1.36
+    command: ["sh","-c","touch /tmp/alive; sleep 3600"]
+    livenessProbe:
+      exec:
+        command: ["test","-f","/tmp/alive"]
+      periodSeconds: 10
+      failureThreshold: 3

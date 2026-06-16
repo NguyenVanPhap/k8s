@@ -1,0 +1,289 @@
+# Metadata - CKAD Simulator exam full-001
+# Auto-generated.
+examId: full-001
+createdAt: "2026-06-16T02:20:21Z"
+size: full
+seed: 1
+generator: ckad-simulator
+scoring:
+  totalPoints: 100
+  passMark: 66
+timeLimitMinutes: 113
+mix:
+  troubleshoot: 10
+  create: 5
+  troubleshootRatioTarget: 0.7
+topicsCovered:
+  - Secret
+  - CronJobs
+  - Service
+  - Ingress
+  - Jobs
+  - PVC
+  - Deployment
+  - Multi-container Pods
+  - Probes
+  - ConfigMap
+namespaces:
+  - ckad-full-001-q01
+  - ckad-full-001-q02
+  - ckad-full-001-q03
+  - ckad-full-001-q04
+  - ckad-full-001-q05
+  - ckad-full-001-q06
+  - ckad-full-001-q07
+  - ckad-full-001-q08
+  - ckad-full-001-q09
+  - ckad-full-001-q10
+  - ckad-full-001-q11
+  - ckad-full-001-q12
+  - ckad-full-001-q13
+  - ckad-full-001-q14
+  - ckad-full-001-q15
+tasks:
+  - id: q01
+    title: "Fix the Secret key reference for gateway"
+    topic: Secret
+    mode: troubleshoot
+    namespace: ckad-full-001-q01
+    points: 6
+    estMinutes: 7
+    requirements:
+      - id: R1
+        points: 3
+        text: "Pod gateway secretKeyRef key is DB_PASSWORD"
+      - id: R2
+        points: 3
+        text: "Pod gateway is Running and ready"
+  - id: q02
+    title: "Repair the notifier-report CronJob schedule"
+    topic: CronJobs
+    mode: troubleshoot
+    namespace: ckad-full-001-q02
+    points: 6
+    estMinutes: 6
+    requirements:
+      - id: R1
+        points: 3
+        text: "CronJob notifier-report schedule is '*/5 * * * *'"
+      - id: R2
+        points: 3
+        text: "CronJob notifier-report is not suspended"
+  - id: q03
+    title: "Restore endpoints for Service profile-svc"
+    topic: Service
+    mode: troubleshoot
+    namespace: ckad-full-001-q03
+    points: 8
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Service profile-svc selector is app=profile"
+      - id: R2
+        points: 2
+        text: "Service profile-svc targetPort is 80"
+      - id: R3
+        points: 3
+        text: "Service profile-svc has at least one endpoint"
+  - id: q04
+    title: "Fix the search Ingress backend"
+    topic: Ingress
+    mode: troubleshoot
+    namespace: ckad-full-001-q04
+    points: 8
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Ingress backend service name is search-svc"
+      - id: R2
+        points: 3
+        text: "Ingress backend service port is 80"
+      - id: R3
+        points: 2
+        text: "Service search-svc exists with at least one endpoint"
+  - id: q05
+    title: "Expose checkout with a ClusterIP Service"
+    topic: Service
+    mode: create
+    namespace: ckad-full-001-q05
+    points: 8
+    estMinutes: 6
+    requirements:
+      - id: R1
+        points: 2
+        text: "Service checkout-svc is type ClusterIP"
+      - id: R2
+        points: 3
+        text: "Service checkout-svc listens on port 8080 -> targetPort 80"
+      - id: R3
+        points: 3
+        text: "Service checkout-svc has at least one endpoint"
+  - id: q06
+    title: "Create a parallel batch Job orders-batch"
+    topic: Jobs
+    mode: create
+    namespace: ckad-full-001-q06
+    points: 8
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Job orders-batch has completions=4 and parallelism=2"
+      - id: R2
+        points: 2
+        text: "Job orders-batch restartPolicy is Never"
+      - id: R3
+        points: 3
+        text: "Job orders-batch reports Complete"
+  - id: q07
+    title: "Fix the PVC reference for inventory"
+    topic: PVC
+    mode: troubleshoot
+    namespace: ckad-full-001-q07
+    points: 7
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Pod inventory references PVC inventory-data"
+      - id: R2
+        points: 2
+        text: "PVC inventory-data is Bound"
+      - id: R3
+        points: 2
+        text: "Pod inventory is Running and ready"
+  - id: q08
+    title: "Create an Ingress for payments"
+    topic: Ingress
+    mode: create
+    namespace: ckad-full-001-q08
+    points: 6
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 2
+        text: "Ingress payments-ing host is payments.example.com"
+      - id: R2
+        points: 2
+        text: "Ingress path is /app with pathType Prefix"
+      - id: R3
+        points: 2
+        text: "Ingress backend is payments-svc:80"
+  - id: q09
+    title: "Repair the stuck gateway Deployment"
+    topic: Deployment
+    mode: troubleshoot
+    namespace: ckad-full-001-q09
+    points: 7
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 3
+        text: "Deployment gateway has 3 ready replicas"
+      - id: R2
+        points: 2
+        text: "Deployment gateway uses image nginx:1.27"
+      - id: R3
+        points: 2
+        text: "Deployment gateway still declares replicas: 3"
+  - id: q10
+    title: "Create the auth-cleanup CronJob"
+    topic: CronJobs
+    mode: create
+    namespace: ckad-full-001-q10
+    points: 6
+    estMinutes: 6
+    requirements:
+      - id: R1
+        points: 2
+        text: "CronJob auth-cleanup schedule is '0 2 * * *'"
+      - id: R2
+        points: 2
+        text: "Job template restartPolicy is OnFailure"
+      - id: R3
+        points: 2
+        text: "CronJob auth-cleanup container image is busybox:1.36"
+  - id: q11
+    title: "Create the payments Deployment"
+    topic: Deployment
+    mode: create
+    namespace: ckad-full-001-q11
+    points: 8
+    estMinutes: 8
+    requirements:
+      - id: R1
+        points: 2
+        text: "Deployment payments exists with image httpd:2.4"
+      - id: R2
+        points: 2
+        text: "Deployment payments declares replicas: 4"
+      - id: R3
+        points: 2
+        text: "Container requests cpu=50m and memory=64Mi"
+      - id: R4
+        points: 2
+        text: "Deployment payments is fully available"
+  - id: q12
+    title: "Fix the shared volume in Pod reporting"
+    topic: Multi-container Pods
+    mode: troubleshoot
+    namespace: ckad-full-001-q12
+    points: 5
+    estMinutes: 9
+    requirements:
+      - id: R1
+        points: 2
+        text: "reader container mounts the shared volume at /data"
+      - id: R2
+        points: 3
+        text: "Pod reporting has both containers ready (2/2)"
+  - id: q13
+    title: "Tame the liveness probe for gateway"
+    topic: Probes
+    mode: troubleshoot
+    namespace: ckad-full-001-q13
+    points: 6
+    estMinutes: 9
+    requirements:
+      - id: R1
+        points: 2
+        text: "Liveness probe path is / (a path the server serves)"
+      - id: R2
+        points: 2
+        text: "Deployment gateway is available"
+      - id: R3
+        points: 2
+        text: "gateway Pods have 0 restarts"
+  - id: q14
+    title: "Fix the notifier Deployment selector mismatch"
+    topic: Deployment
+    mode: troubleshoot
+    namespace: ckad-full-001-q14
+    points: 5
+    estMinutes: 7
+    requirements:
+      - id: R1
+        points: 2
+        text: "Pod template label app=notifier matches the selector"
+      - id: R2
+        points: 3
+        text: "Deployment notifier has 2 ready replicas"
+  - id: q15
+    title: "Fix the missing ConfigMap key for payments"
+    topic: ConfigMap
+    mode: troubleshoot
+    namespace: ckad-full-001-q15
+    points: 6
+    estMinutes: 7
+    requirements:
+      - id: R1
+        points: 2
+        text: "ConfigMap payments-config has APP_MODE=production"
+      - id: R2
+        points: 2
+        text: "ConfigMap payments-config still has LOG_LEVEL=info"
+      - id: R3
+        points: 2
+        text: "Pod payments is Running and ready"

@@ -1,0 +1,28 @@
+# Reference solution - Liveness Probe (Beginner): HTTP liveness
+# Namespace: lab-liveness-beginner
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-liveness-beginner
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+  namespace: lab-liveness-beginner
+  labels:
+    app: web
+spec:
+  containers:
+  - name: web
+    image: nginx:1.27
+    ports:
+    - containerPort: 80
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 80
+      initialDelaySeconds: 5
+      periodSeconds: 10

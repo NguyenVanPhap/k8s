@@ -1,0 +1,33 @@
+# Reference solution - Deployment (Intermediate): Rolling update of the image
+# Namespace: lab-deploy-intermediate
+# Apply with: kubectl apply -f solution.yaml
+#
+# Imperative alternative(s):
+#   kubectl -n lab-deploy-intermediate set image deployment/web web=nginx:1.27
+#   kubectl -n lab-deploy-intermediate rollout status deployment/web
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-deploy-intermediate
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: lab-deploy-intermediate
+  labels:
+    app: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+      - name: web
+        image: nginx:1.27

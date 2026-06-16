@@ -1,0 +1,41 @@
+# Reference solution - TS-36: Pod references the wrong PVC name
+# Namespace: ts-pvc-claim
+# Note: claimName must match an existing PVC (app-data).
+# Apply with: kubectl apply -f solution.yaml
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ts-pvc-claim
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-data
+  namespace: ts-pvc-claim
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 128Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: writer
+  namespace: ts-pvc-claim
+  labels:
+    app: writer
+spec:
+  containers:
+  - name: writer
+    image: busybox:1.36
+    command: ["sh","-c","echo hi > /srv/x; sleep 3600"]
+    volumeMounts:
+    - name: data
+      mountPath: /srv
+  volumes:
+  - name: data
+    persistentVolumeClaim:
+      claimName: app-data
